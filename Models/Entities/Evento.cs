@@ -4,11 +4,11 @@ namespace Ecclesia.Models
 {
     public class Evento : Entity
     {
-        public string Titulo { get; set; }
+        public string Titulo { get; private set; }
     
-        public string Descricao { get; set; }
+        public string Descricao { get; private set; }
     
-        public DateTime Data { get; set; }
+        public DateTime Data { get; private set; }
 
         public Evento(string titulo, string descricao, DateTime data)
         {
@@ -26,7 +26,7 @@ namespace Ecclesia.Models
             }
             if(string.Equals(Titulo, titulo, StringComparison.OrdinalIgnoreCase))
             {
-                return false; // No change needed
+                return false; 
             }
             Titulo = titulo;
             return true;
@@ -40,7 +40,7 @@ namespace Ecclesia.Models
             }
             if(string.Equals(Descricao, descricao, StringComparison.OrdinalIgnoreCase))
             {
-                return false; // No change needed
+                return false; 
             }
             Descricao = descricao;
             return true;
@@ -54,7 +54,7 @@ namespace Ecclesia.Models
             }
             if(Data == data)
             {
-                return false; // No change needed
+                return false; 
             }
             Data = data;
             return true;

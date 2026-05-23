@@ -21,6 +21,10 @@ namespace Ecclesia.Repositories
             _context.Set<T>().Add(entity);
         }
 
+        public async Task<IEnumerable<T>> GetAllAsync()
+        {
+            return await _context.Set<T>().AsNoTracking().ToListAsync();
+        }
         public async Task<bool> ExistsAsync(Guid id)
         {
             return await _context.Set<T>().AnyAsync(x => x.Id == id);   

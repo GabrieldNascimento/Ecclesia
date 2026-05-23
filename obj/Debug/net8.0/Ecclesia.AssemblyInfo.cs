@@ -10,10 +10,11 @@
 using System;
 using System.Reflection;
 
+[assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("9221d4f2-5c29-4764-b6b3-9d188a5cc45a")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("Ecclesia")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+09c492a614362c7f8d27d3c03c0e0586f2be59ee")]
 [assembly: System.Reflection.AssemblyProductAttribute("Ecclesia")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Ecclesia")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

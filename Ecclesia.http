@@ -1,6 +1,73 @@
 @Ecclesia_HostAddress = http://localhost:5262
 
-GET {{Ecclesia_HostAddress}}/weatherforecast/
+### Test Exception Handling Middleware - Success
+GET {{Ecclesia_HostAddress}}/api/test/exception/success
 Accept: application/json
+
+###
+
+### Test Exception Handling Middleware - ArgumentNullException (400)
+GET {{Ecclesia_HostAddress}}/api/test/exception/null
+Accept: application/json
+
+###
+
+### Test Exception Handling Middleware - ArgumentException (400)
+GET {{Ecclesia_HostAddress}}/api/test/exception/invalid
+Accept: application/json
+
+###
+
+### Test Exception Handling Middleware - ArgumentOutOfRangeException (400)
+GET {{Ecclesia_HostAddress}}/api/test/exception/outofrange
+Accept: application/json
+
+###
+
+### Test Exception Handling Middleware - KeyNotFoundException (404)
+GET {{Ecclesia_HostAddress}}/api/test/exception/notfound
+Accept: application/json
+
+###
+
+### Test Exception Handling Middleware - InvalidOperationException (400)
+GET {{Ecclesia_HostAddress}}/api/test/exception/error
+Accept: application/json
+
+###
+
+### Test Exception Handling Middleware - Guard Validation Success
+POST {{Ecclesia_HostAddress}}/api/test/validate
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "age": 30
+}
+
+###
+
+### Test Exception Handling Middleware - Guard Validation Failed (Empty Name)
+POST {{Ecclesia_HostAddress}}/api/test/validate
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "",
+  "age": 30
+}
+
+###
+
+### Test Exception Handling Middleware - Guard Validation Failed (Invalid Age)
+POST {{Ecclesia_HostAddress}}/api/test/validate
+Accept: application/json
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "age": -5
+}
 
 ###

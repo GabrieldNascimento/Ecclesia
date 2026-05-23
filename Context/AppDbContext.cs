@@ -9,17 +9,20 @@ namespace Ecclesia.Context
         {
         }
 
-        public DbSet<Doacoes> Doacoes { get; set; }
+        public DbSet<Doacao> Doacoes { get; set; }
         public DbSet<Evento> Eventos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Configure entity relationships and constraints here if needed.
-            modelBuilder.Entity<Doacoes>(entity =>
+            modelBuilder.Entity<Doacao>(entity =>
             {
                 entity.HasKey(d => d.Id);
                 entity.Property(d => d.Valor).IsRequired();
                 entity.Property(d => d.Data).IsRequired();
+                entity.Property(d => d.Tipo).IsRequired();
+                entity.Property(d => d.Nome).IsRequired();
+                entity.Property(d => d.Status).IsRequired();
+
             });
 
             modelBuilder.Entity<Evento>(entity =>

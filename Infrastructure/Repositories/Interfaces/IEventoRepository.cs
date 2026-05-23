@@ -8,6 +8,8 @@ namespace Ecclesia.Repositories.Interfaces
 
         Task<IEnumerable<Evento>> PesquisarAsync(string termo);
 
+        Task<Evento> GetEventoPorTituloAsync(string titulo);
+
         Task<IEnumerable<Evento>> GetEventosPorPeriodoAsync(
     DateTime inicio,
     DateTime fim);

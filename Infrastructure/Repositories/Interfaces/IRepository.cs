@@ -6,6 +6,8 @@ namespace Ecclesia.Repositories
     {
         Task<T?> GetByIdAsync(Guid id);
 
+        Task<IEnumerable<T>> GetAllAsync();
+
         Task<bool> ExistsAsync(Guid id);
 
         void Add(T entity);

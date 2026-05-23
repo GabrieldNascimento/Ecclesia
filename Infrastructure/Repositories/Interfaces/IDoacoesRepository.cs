@@ -2,11 +2,12 @@ using Ecclesia.Models;
 
 namespace Ecclesia.Repositories.Interfaces
 {
-    public interface IDoacoesRepository : IRepository<Doacoes>
+    public interface IDoacoesRepository : IRepository<Doacao>
 {
-    Task<IEnumerable<Doacoes>> GetByTipoAsync(string tipo);
+    Task<Doacao?> GetDoacaoPorNomeAsync(string nome);
+    Task<IEnumerable<Doacao>> GetByTipoAsync(string tipo);
 
-    Task<IEnumerable<Doacoes>> GetByPeriodoAsync(
+    Task<IEnumerable<Doacao>> GetByPeriodoAsync(
         DateTime inicio,
         DateTime fim);
 

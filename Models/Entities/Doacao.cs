@@ -2,20 +2,21 @@ using Ecclesia.Models.Entities;
 
 namespace Ecclesia.Models
 {
-    public class Doacoes : Entity
+    public class Doacao : Entity
     {
         public string Nome { get; set; }
         public decimal Valor { get; set; }
         public string Tipo { get; set; }    
         public DateTime Data { get; set; }  
-
-        public Doacoes(string nome, decimal valor, string tipo, DateTime data)
+        public StatusDoacao Status { get; set; } = StatusDoacao.Confirmada;
+        public Doacao(string nome, decimal valor, string tipo)
         {
             Id = Guid.NewGuid();
+            Data = DateTime.UtcNow;
             SetNome(nome);
             SetValor(valor);
             SetTipo(tipo);
-            SetData(data);
+           
         }
 
         public bool SetNome(string nome)
@@ -71,6 +72,21 @@ namespace Ecclesia.Models
                 return false; // No change needed
             }
             Data = data;
+            return true;
+        }
+
+        public bool SetStatus(StatusDoacao status)
+        {
+            if(!Enum.IsDefined(typeof(StatusDoacao), status))
+            {
+                throw new ArgumentException("Invalid status value.", nameof(status));
+            }
+
+            if(Status == status)
+            {
+                return false; // No change needed
+            }
+            Status = status;
             return true;
         }
         

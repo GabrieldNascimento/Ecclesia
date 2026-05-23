@@ -2,28 +2,42 @@ using Ecclesia.Context;
 using Ecclesia.Models;
 using Ecclesia.Repositories;
 using Ecclesia.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Ecclesia.Infrastructure.Repositories
 {
-    public class DoacoesRepository : Repository<Doacoes>, IDoacoesRepository
+    public class DoacoesRepository : Repository<Doacao>, IDoacoesRepository
     {
         public DoacoesRepository(AppDbContext context): base(context)  
         {
         }
         
-        public Task<IEnumerable<Doacoes>> GetByPeriodoAsync(DateTime inicio, DateTime fim)
+        public async Task<IEnumerable<Doacao>> GetByPeriodoAsync(DateTime inicio, DateTime fim)
         {
-            throw new NotImplementedException();
+            return await _context.Doacoes
+                .AsNoTracking()
+                .Where(d => d.Data >= inicio && d.Data <= fim)
+                .ToListAsync();
         }
 
-        public Task<IEnumerable<Doacoes>> GetByTipoAsync(string tipo)
+        public async Task<Doacao?> GetDoacaoPorNomeAsync(string nome)
         {
-            throw new NotImplementedException();
+            return await _context.Doacoes.FirstOrDefaultAsync(d => d.Nome == nome);
         }
 
-        public Task<decimal> GetTotalArrecadadoAsync()
+        public async Task<IEnumerable<Doacao>> GetByTipoAsync(string tipo)
         {
-            throw new NotImplementedException();
+            return await _context.Doacoes
+                .AsNoTracking()
+                .Where(d => d.Tipo == tipo)
+                .ToListAsync();
+        }
+
+        public async Task<decimal> GetTotalArrecadadoAsync()
+        {
+            return await _context.Doacoes
+                .AsNoTracking()
+                .SumAsync(d => d.Valor);
         }
     }
 }

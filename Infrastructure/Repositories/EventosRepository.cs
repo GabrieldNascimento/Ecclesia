@@ -2,28 +2,45 @@ using Ecclesia.Context;
 using Ecclesia.Models;
 using Ecclesia.Repositories;
 using Ecclesia.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Ecclesia.Infrastructure.Repositories
 {
     public class EventosRepository : Repository<Evento>, IEventoRepository
     {
-        public EventosRepository(AppDbContext context): base(context)  
+        public EventosRepository(AppDbContext context) : base(context)
         {
         }
 
-        public Task<IEnumerable<Evento>> GetEventosFuturosAsync()
+        public async Task<Evento?> GetEventoPorTituloAsync(string titulo)
         {
-            throw new NotImplementedException();
+            return await _context.Eventos.FirstOrDefaultAsync(e => e.Titulo == titulo);
         }
 
-        public Task<IEnumerable<Evento>> GetEventosPorPeriodoAsync(DateTime inicio, DateTime fim)
+        public async Task<IEnumerable<Evento>> GetEventosFuturosAsync()
         {
-            throw new NotImplementedException();
+            return await _context.Eventos
+                .AsNoTracking()
+                .Where(e => e.Data > DateTime.UtcNow)
+                .ToListAsync();
         }
 
-        public Task<IEnumerable<Evento>> PesquisarAsync(string termo)
+        public async Task<IEnumerable<Evento>> GetEventosPorPeriodoAsync(DateTime inicio, DateTime fim)
         {
-            throw new NotImplementedException();
+            return await _context.Eventos
+                .AsNoTracking()
+                .Where(e => e.Data >= inicio && e.Data <= fim)
+                .ToListAsync();
         }
+
+        public async Task<IEnumerable<Evento>> PesquisarAsync(string termo)
+        {
+            return await _context.Eventos
+                .AsNoTracking()
+                .Where(e => e.Titulo.Contains(termo) ||
+                    (e.Descricao != null && e.Descricao.Contains(termo)))      
+                .ToListAsync();
+        }   
     }
 }
+        
